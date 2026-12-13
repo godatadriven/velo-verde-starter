@@ -1,0 +1,44 @@
+{
+    "name": "velo-verde",
+    "image": "ghcr.io/astral-sh/uv:python3.12-bookworm-slim",
+    "postCreateCommand": "uv sync --locked",
+    "containerEnv": {
+        "UV_LINK_MODE": "copy"
+    },
+    "secrets": {
+        "GOOGLE_API_KEY": {
+            "description": "Optional. Google Gemini API key. Without it everything runs on the offline stand-in model."
+        }
+    },
+    "customizations": {
+        "codespaces": {
+            "openFiles": [
+                "README.md"
+            ]
+        },
+        "vscode": {
+            "extensions": [
+                "ms-python.python"
+            ],
+            "settings": {
+                "workbench.startupEditor": "readme",
+                "workbench.editorAssociations": {
+                    "*.md": "vscode.markdown.preview.editor"
+                },
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+                "workbench.colorCustomizations": {
+                    "commandCenter.background": "#6c1d5f"
+                },
+                "files.exclude": {
+                    ".venv": true,
+                    "**/__pycache__": true,
+                    "**/.pytest_cache/": true,
+                    ".devcontainer/": true,
+                    ".gitignore": true,
+                    ".python-version": true,
+                    "uv.lock": true
+                }
+            }
+        }
+    }
+}
